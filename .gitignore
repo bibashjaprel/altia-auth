@@ -1,0 +1,32 @@
+# Ignore .env file (contains sensitive information)
+.env
+
+# Go build artifacts
+bin/
+*.exe
+*.out
+*.test
+
+# Go dependency directories
+vendor/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Log files
+*.log
+
+# Go generated files
+*.lock
+
+# Configuration files
+*.iml
