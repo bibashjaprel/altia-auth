@@ -1,13 +1,15 @@
 # Altia Auth API Endpoints
 
+Endpoints marked [done] are implemented; the rest are planned.
+
 # 1. User Registration & Login
-POST   /auth/register               # Register new user (email, password, optional role)
-POST   /auth/login                  # Authenticate user, return JWT & refresh token
+POST   /auth/register               # Register new user (email, password, name) [done]
+POST   /auth/login                  # Authenticate user, return JWT & refresh token, records last_login_at [done]
 POST   /auth/social-login           # OAuth login (Google, GitHub, etc.)
-POST   /auth/logout                 # Logout user, revoke refresh token
+POST   /auth/logout                 # Logout user, revoke refresh token [done]
 
 # 2. Token Management
-POST   /auth/refresh                # Refresh JWT token using refresh token
+POST   /auth/refresh                # Rotate refresh token, issue new access/refresh pair [done]
 POST   /auth/revoke                 # Revoke token (logout or admin revoke)
 
 # 3. Forgot / Reset Password
@@ -20,7 +22,7 @@ GET    /auth/verify-email           # Verify email using token sent at registrat
 POST   /auth/resend-verification    # Resend email verification token
 
 # 5. User Profile & Management
-GET    /auth/user                   # Get current logged-in user info (JWT required)
+GET    /auth/user                   # Get current logged-in user info (JWT required) [done]
 PUT    /auth/user                   # Update user profile (password, name, etc.)
 GET    /auth/users                  # Admin-only: list all users
 DELETE /auth/users/:id              # Admin-only: delete a user
