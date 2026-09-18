@@ -7,6 +7,7 @@ create table users (
    role_id        int
       references roles ( id ),
    email_verified boolean default false,
+   last_login_at  timestamp,
    created_at     timestamp default now(),
    updated_at     timestamp default now()
 );
@@ -29,6 +30,8 @@ create table tokens (
    revoked    boolean default false,
    created_at timestamp default now()
 );
+
+create index idx_tokens_token on tokens ( token );
 
 -- API keys table
 create table api_keys (
